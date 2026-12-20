@@ -1,6 +1,9 @@
 
 import com.matchreport.model.Match;
 import com.matchreport.model.Team;
+import com.matchreport.events.Goal;
+import com.matchreport.events.Card;
+import com.matchreport.events.Substitution;
 
 public class Main {
 
@@ -11,10 +14,15 @@ public class Main {
 
         Match match = new Match(home, away);
 
-        System.out.println(
-                match.getHomeTeam().getName()
-                        + " vs "
-                        + match.getAwayTeam().getName()
-        );
+        match.addEvent(new Goal(home, "Jogador 9", 15));
+        match.addEvent(new Card(away, "Jogador 5", 23, "amarelo"));
+        match.addEvent(new Substitution(home, "Jogador 8", "Jogador 15", 60));
+
+        System.out.println("=== SÚMULA DA PARTIDA ===");
+        System.out.println(home.getName() + " vs " + away.getName());
+
+        for (var event : match.getEvents()) {
+            System.out.println(event.describe());
+        }
     }
 }

@@ -4,6 +4,9 @@ import com.matchreport.model.Team;
 import com.matchreport.events.Goal;
 import com.matchreport.events.Card;
 import com.matchreport.events.Substitution;
+import com.matchreport.service.ReportService;
+import com.matchreport.strategy.TextReportStrategy;
+import com.matchreport.strategy.HtmlReportStrategy;
 
 public class Main {
 
@@ -18,11 +21,22 @@ public class Main {
         match.addEvent(new Card(away, "Jogador 5", 23, "amarelo"));
         match.addEvent(new Substitution(home, "Jogador 8", "Jogador 15", 60));
 
-        System.out.println("=== SÚMULA DA PARTIDA ===");
-        System.out.println(home.getName() + " vs " + away.getName());
+        ReportService reportService = new ReportService();
 
-        for (var event : match.getEvents()) {
-            System.out.println(event.describe());
-        }
+        // Gerando relatório TXT
+        String textReport = reportService.generate(
+                match,
+                new TextReportStrategy()
+        );
+
+        System.out.println(textReport);
+
+        // Gerando relatório HTML
+        String htmlReport = reportService.generate(
+                match,
+                new HtmlReportStrategy()
+        );
+
+        System.out.println(htmlReport);
     }
 }

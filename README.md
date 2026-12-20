@@ -75,7 +75,7 @@ match-report/
 
 2. Abra o projeto no IntelliJ IDEA.
 3. Aguarde o Maven carregar as dependências.
-4. Execute a classe `Main.java`.
+4. Execute a classe `src/main/java/com/matchreport/Main.java`.
 
 ### Executando pelo terminal
 

@@ -70,7 +70,7 @@ match-report/
 1. Clone o repositório:
 
    ```bash
-   git clone <URL_DO_REPOSITORIO>
+   git clone https://github.com/henriquecmelo1/match-report
    ```
 
 2. Abra o projeto no IntelliJ IDEA.
